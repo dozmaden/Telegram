@@ -6,7 +6,6 @@ set -euo pipefail
 # Supported variants:
 #   afatObfuscatedRelease
 #   bundleAfatObfuscatedRelease
-#   bundleAfat_SDK23ObfuscatedRelease
 #
 # The Gradle flavors define native ABIs. Do not pass an ABI property here.
 #
@@ -37,10 +36,6 @@ case "$VARIANT" in
     FLAVOR="bundleAfatObfuscated"
     TASK=":TMessagesProj_App:assembleBundleAfatObfuscatedRelease"
     ;;
-  bundleAfat_SDK23ObfuscatedRelease)
-    FLAVOR="bundleAfat_SDK23Obfuscated"
-    TASK=":TMessagesProj_App:assembleBundleAfat_SDK23ObfuscatedRelease"
-    ;;
   list|--list|-h|--help)
     cat <<'LIST'
 Usage:
@@ -49,7 +44,6 @@ Usage:
 Supported variants:
   afatObfuscatedRelease
   bundleAfatObfuscatedRelease
-  bundleAfat_SDK23ObfuscatedRelease
 LIST
     exit 0
     ;;

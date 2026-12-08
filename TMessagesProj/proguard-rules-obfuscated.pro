@@ -166,3 +166,31 @@
 # Don't warn about checkerframework and optional annotation packages.
 -dontwarn org.checkerframework.**
 -dontwarn javax.annotation.**
+
+# --- Entry points added upstream in Telegram 13.x ---
+
+# NotificationBadge.BADGERS holds class literals, instances are made with Class.newInstance().
+-keep,allowoptimization class org.telegram.messenger.NotificationBadge$* implements org.telegram.messenger.NotificationBadge$Badger {
+    <init>();
+}
+
+# libprisma code highlighter JNI.
+-keep class org.telegram.utils.code.highlight.PrismaHighlighter {
+    private static native <methods>;
+}
+
+# WidgetSandbox: JNI_OnLoad uses RegisterNatives; backend methods are called by native workers.
+-keep,includedescriptorclasses class org.telegram.utils.twidget.WidgetSandboxNative { *; }
+-keepclasseswithmembers,includedescriptorclasses class org.telegram.utils.twidget.WidgetClientNative {
+    native <methods>;
+}
+-keep,includedescriptorclasses class org.telegram.utils.twidget.WidgetSandboxBackend { *; }
+-keep,includedescriptorclasses class org.telegram.utils.twidget.WidgetEngineBackend { *; }
+# The app zygote instantiates it by the name in the manifest (android:zygotePreloadName).
+-keep class org.telegram.utils.twidget.WidgetEnginePreload { *; }
+
+# LaTeX rendering: native tex engine and reflectively loaded JLatexMath atoms.
+-keep class io.nano.tex.** { *; }
+-keep class org.scilab.forge.jlatexmath.** { *; }
+-keep class ru.noties.jlatexmath.** { *; }
+-dontwarn org.scilab.forge.jlatexmath.**

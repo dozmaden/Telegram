@@ -7,11 +7,10 @@ do not need to know R8 or APK signing internals.
 
 The split is deliberate:
 
-- `afatRelease`, `bundleAfatRelease`, and `bundleAfat_SDK23Release` use the
-  original `TMessagesProj/proguard-rules.pro`, including its broad keeps plus
-  `-dontoptimize` and `-dontobfuscate`.
-- `afatObfuscatedRelease`, `bundleAfatObfuscatedRelease`, and
-  `bundleAfat_SDK23ObfuscatedRelease` use
+- `afatRelease` and `bundleAfatRelease` use the upstream
+  `TMessagesProj/proguard-rules.pro` with its broad keeps (since Telegram 13.x
+  upstream no longer sets `-dontoptimize`/`-dontobfuscate`).
+- `afatObfuscatedRelease` and `bundleAfatObfuscatedRelease` use
   `TMessagesProj/proguard-rules-obfuscated.pro`, which removes those global
   blockers and replaces broad keeps with narrower JNI, reflection, WebView,
   Parcelable, ML Kit, Huawei/GMS, ExoPlayer, and WebRTC rules.
@@ -489,14 +488,12 @@ Supported variants are:
 
 - `afatObfuscatedRelease`
 - `bundleAfatObfuscatedRelease`
-- `bundleAfat_SDK23ObfuscatedRelease`
 
 ## Build And Verify
 
 ```bash
 Tools/build_TMessagesProj_App_obfuscated_reproducible.sh afatObfuscatedRelease
 Tools/build_TMessagesProj_App_obfuscated_reproducible.sh bundleAfatObfuscatedRelease
-Tools/build_TMessagesProj_App_obfuscated_reproducible.sh bundleAfat_SDK23ObfuscatedRelease
 ```
 
 The script exports:

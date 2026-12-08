@@ -42,8 +42,7 @@ public class BuildVars {
 
     // works only on official app ids, disable on your forks
     public static boolean SUPPORTS_PASSKEYS = BuildConfig.SUPPORTS_PASSKEYS;
-
-    public static boolean USE_LEGACY_SYSTEM_INSETS = BuildConfig.USE_LEGACY_SYSTEM_INSETS;
+    public static boolean SUPPORTS_FPNV = BuildConfig.SUPPORTS_FPNV;
 
     static {
         if (ApplicationLoader.applicationContext != null) {
@@ -71,7 +70,7 @@ public class BuildVars {
         }
         for (ProductDetails.SubscriptionOfferDetails offerDetails : BillingController.PREMIUM_PRODUCT_DETAILS.getSubscriptionOfferDetails()) {
             for (ProductDetails.PricingPhase phase : offerDetails.getPricingPhases().getPricingPhaseList()) {
-                for (String cur : MessagesController.getInstance(UserConfig.selectedAccount).directPaymentsCurrency) {
+                for (String cur : MessagesController.getInstance(UserConfig.selectedAccount).config.directPaymentsCurrency.get()) {
                     if (Objects.equals(phase.getPriceCurrencyCode(), cur)) {
                         return true;
                     }

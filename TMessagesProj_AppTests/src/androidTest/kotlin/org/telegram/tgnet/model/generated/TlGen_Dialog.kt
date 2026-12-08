@@ -2,6 +2,7 @@ package org.telegram.tgnet.model.generated
 
 import kotlin.Boolean
 import kotlin.Int
+import kotlin.Long
 import kotlin.UInt
 import org.telegram.tgnet.OutputSerializedData
 import org.telegram.tgnet.model.TlGen_Object
@@ -46,6 +47,7 @@ public sealed class TlGen_Dialog : TlGen_Object {
     public val pinned: Boolean,
     public val unread_mark: Boolean,
     public val view_forum_as_messages: Boolean,
+    public val spam: Boolean,
     public val peer: TlGen_Peer,
     public val top_message: Int,
     public val read_inbox_max_id: Int,
@@ -70,6 +72,7 @@ public sealed class TlGen_Dialog : TlGen_Object {
         if (folder_id != null) result = result or 16U
         if (ttl_period != null) result = result or 32U
         if (view_forum_as_messages) result = result or 64U
+        if (spam) result = result or 128U
         return result
       }
 
@@ -93,6 +96,30 @@ public sealed class TlGen_Dialog : TlGen_Object {
 
     public companion object {
       public const val MAGIC: UInt = 0xFC89F7F3U
+    }
+  }
+
+  public data class TL_dialogCommunity(
+    public val pinned: Boolean,
+    public val community_id: Long,
+    public val notify_settings: TlGen_PeerNotifySettings,
+  ) : TlGen_Dialog() {
+    internal val flags: UInt
+      get() {
+        var result = 0U
+        if (pinned) result = result or 4U
+        return result
+      }
+
+    public override fun serializeToStream(stream: OutputSerializedData) {
+      stream.writeInt32(MAGIC.toInt())
+      stream.writeInt32(flags.toInt())
+      stream.writeInt64(community_id)
+      notify_settings.serializeToStream(stream)
+    }
+
+    public companion object {
+      public const val MAGIC: UInt = 0xF78A0973U
     }
   }
 }
